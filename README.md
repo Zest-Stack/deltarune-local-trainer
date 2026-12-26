@@ -10,6 +10,7 @@ A local single-player trainer for DELTARUNE
 - 暗世界金钱修改
 - TP 百分比设置与锁定
 - 中文桌面控制台
+- 支持自动检测与手动指定 DELTARUNE 游戏目录（自动记忆配置）
 - 安装前自动备份和哈希校验，可恢复原始章节文件
 
 ## 使用前须知
@@ -23,9 +24,9 @@ A local single-player trainer for DELTARUNE
 ## 快速开始
 
 1. 下载 Release 中的 `DELTARUNE修改器.exe` 和对应补丁包。
-2. 确认游戏目录为 `D:\Steam\steamapps\common\DELTARUNE`，或按说明修改安装脚本中的路径。
-3. 运行安装脚本。脚本会先备份五个章节的 `data.win`，再进行哈希校验。
-4. 启动 Steam 游戏并进入章节，再打开修改器。
+2. 运行安装脚本 `install.ps1`（默认自动检测 Steam 游戏目录，也可用 `.\install.ps1 -GameRoot "你的游戏路径"` 手动指定）。脚本会先备份五个章节的 `data.win`，再进行哈希校验。
+3. 启动 Steam 游戏并进入章节，再打开修改器。
+4. 可在修改器界面的“游戏目录”栏切换“自动检测”或“手动指定”，也可通过启动参数 `--game-dir "路径"` 指定目录。
 5. 修改器显示“已连接”后使用功能。
 
 详细说明见 [使用说明.txt](使用说明.txt)。
