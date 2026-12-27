@@ -11,7 +11,8 @@ A local single-player trainer for DELTARUNE
 - TP 百分比设置与锁定
 - 中文桌面控制台
 - 支持自动检测与手动指定 DELTARUNE 游戏目录（自动记忆配置）
-- 安装前自动备份和哈希校验，可恢复原始章节文件
+- 内置一键安装补丁与补丁状态检测（首次自动下载或选用本机 `UndertaleModCli`）
+- 安装前自动备份和哈希校验，可随时恢复原始章节文件
 
 ## 使用前须知
 
@@ -23,11 +24,11 @@ A local single-player trainer for DELTARUNE
 
 ## 快速开始
 
-1. 下载 Release 中的 `DELTARUNE修改器.exe` 和对应补丁包。
-2. 运行安装脚本 `install.ps1`（默认自动检测 Steam 游戏目录，也可用 `.\install.ps1 -GameRoot "你的游戏路径"` 手动指定）。脚本会先备份五个章节的 `data.win`，再进行哈希校验。
-3. 启动 Steam 游戏并进入章节，再打开修改器。
-4. 可在修改器界面的“游戏目录”栏切换“自动检测”或“手动指定”，也可通过启动参数 `--game-dir "路径"` 指定目录。
-5. 修改器显示“已连接”后使用功能。
+1. 下载 Release 中的 `DELTARUNE修改器.exe` 并运行。
+2. 在界面“游戏目录”栏确认已自动检测到 DELTARUNE 目录（或切换为“手动指定”并点击“浏览...”选择，也支持启动参数 `--game-dir "路径"`）。
+3. **关闭游戏**后，点击界面上的 **“安装补丁”** 按钮。若本机没有 `UndertaleModCli.exe`，程序会提示自动从 GitHub 官方发布页下载（或手动指定已有路径），并自动完成原文件备份、补丁编译与哈希校验。
+4. 点击 **“启动游戏”** 并进入第 1～5 章任意章节读档。
+5. 修改器显示“已连接”后即可使用各项功能。
 
 详细说明见 [使用说明.txt](使用说明.txt)。
 
@@ -38,7 +39,7 @@ A local single-player trainer for DELTARUNE
 `Trainer.cs` 使用 .NET Framework Windows Forms 编译。Windows 上可用 Visual Studio Developer Command Prompt 执行：
 
 ```powershell
-csc /target:winexe /out:DELTARUNE修改器.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll Trainer.cs
+csc /target:winexe /out:DELTARUNE修改器.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.FileSystem.dll Trainer.cs
 ```
 
 ### 游戏补丁
